@@ -224,6 +224,31 @@ class CveLookup(unittest.TestCase):
         self.assertNotIn("maxBudgetUsd", T.ask_body("SANCTIONS_SCREENING_MATCH_GENERAL", {"name": "X"}, "6255"))
         self.assertIn("idempotencyKey", T.ask_body("SANCTIONS_SCREENING_MATCH_GENERAL", {"name": "X"}, None))
 
+    def test_pinned_to_sensei_invoice_match_with_params(self):
+        fake = Fake()
+        st, _ = ask({"intent": "INVOICE_LEDGER_RECONCILE_GENERAL", "params": {"invoice": "I", "ledger": "L"}},
+                    call=fake, rank=lambda m, i: 1)  # the own-rank guard applies only to routed asks
+        self.assertEqual(st, 200)
+        self.assertEqual(fake.calls, [("INVOICE_LEDGER_RECONCILE_GENERAL", {"invoice": "I", "ledger": "L"}, "7044")])
+        body = T.ask_body("INVOICE_LEDGER_RECONCILE_GENERAL", {"invoice": "I", "ledger": "L"}, "7044")
+        self.assertEqual(body, {"intent": "INVOICE_LEDGER_RECONCILE_GENERAL", "params": {"invoice": "I", "ledger": "L"}})
+
+    def test_invoice_match_other_miners_and_missing_fields_refused(self):
+        fake = Fake()
+        self.assertEqual(ask({"intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+                              "params": {"invoice": "I", "ledger": "L"}, "miner": "6255"}, call=fake)[0], 400)
+        self.assertEqual(ask({"intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+                              "params": {"invoice": "I"}}, call=fake)[0], 400)  # ledger is required too
+        st, out = ask({"intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+                       "params": {"invoice": "x" * 201, "ledger": "L"}}, call=fake)
+        self.assertEqual((st, "longer than" in out["error"]), (400, True))
+        self.assertEqual(fake.calls, [])
+
+    def test_invoice_pinned_route_gets_no_budget_fields(self):
+        body = T.ask_body("INVOICE_LEDGER_RECONCILE_GENERAL", {"invoice": "I", "ledger": "L"}, "7044")
+        self.assertNotIn("maxBudgetUsd", body)
+        self.assertNotIn("idempotencyKey", body)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
