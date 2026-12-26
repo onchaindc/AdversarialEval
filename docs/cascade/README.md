@@ -373,6 +373,17 @@ What the card shows, and how it reads the answer:
 Contributed by Go Hard Sensei ([defisensei-maxxing](https://github.com/defisensei-maxxing)) in
 [pull request #3](https://github.com/Ritapossible/AdversarialEval/pull/3). Thank you!
 
+## Whether an invoice matches its order: `sensei-invoice-match` (Miner 7044)
+
+Another builder's Miner (Go Hard Sensei), registered for INVOICE_LEDGER_RECONCILE_GENERAL — the
+three-way match of an invoice against the purchase order and the delivery. Asked **by name through
+Telegraph**, at its builder's request: the proxy pins the intent to Miner 7044 and sends
+`{"intent":"INVOICE_LEDGER_RECONCILE_GENERAL","params":{"invoice":…,"ledger":…}}` to
+`POST /engine/v1/ask/7044` ($0.01 a question, receipt on the card). The Miner's host logs request
+text, so the proxy holds one invented example — an invoice, its purchase order and the delivery
+note, all "Example" — and refuses anything the page sends. Under My Footprint, one button runs the
+match; the raw answer is shown so the reconciliation can be checked line by line.
+
 ## Verify a claim: `fourcast-sports-intelligence` (Miner 6309)
 
 Another builder's Miner (quincybob's Fourcast), registered for EVENT_OUTCOME_RESOLUTION_GENERAL. Its

@@ -40,9 +40,13 @@ INTENTS = {
     "VULNERABILITY_TRIAGE_GENERAL": ("cve_id",),
     # No request fields in its contract: the ask is a question in plain text, built here from a checked CVE id.
     "CVE_LOOKUP_CVSS": ("cve_id",),
+    # Request fields as its builder stated them in the cascade channel (24 Dec 2026): invoice and ledger,
+    # both required. The proxy holds one invented example and refuses anything from the page.
+    "INVOICE_LEDGER_RECONCILE_GENERAL": ("invoice", "ledger"),
 }
 # Intents asked of one named Miner, never routed: the Miners a caller may name for each.
-PINNED = {"CVE_LOOKUP_CVSS": ("6227",)}  # nightshift-cve (NIGHTSHIFT, dc / onchaindc), at its builder's request
+PINNED = {"CVE_LOOKUP_CVSS": ("6227",),  # nightshift-cve (NIGHTSHIFT, dc / onchaindc), at its builder's request
+          "INVOICE_LEDGER_RECONCILE_GENERAL": ("7044",)}  # sensei-invoice-match (Go Hard Sensei), at its builder's request
 # Named Miners asked for one endpoint of their own through Telegraph (the MCP's direct call: method, endpoint,
 # payload), where the Miner's registered intent does not cover the question. Footing (ace) asked for this.
 CALLS = {"footing": {"miner": "7039", "intent": "DNS_RECORD_LOOKUP_GENERAL", "endpoint": "/footing", "method": "GET"},

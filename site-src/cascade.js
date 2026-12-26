@@ -206,6 +206,23 @@ async function runCost(){
   $('go-cost').disabled=false;
 }
 
+// Invoice match (Miner 7044, Sensei). The Miner's host logs request text, so this card only ever
+// sends the invented example invoice and ledger below — there is no box for a visitor's paperwork.
+const INV_BY='sensei-invoice-match · INVOICE_LEDGER_RECONCILE_GENERAL · Miner 7044 (Go Hard Sensei), asked by name through Telegraph';
+const INV_EXAMPLE={
+  invoice:'Invoice INV-EX-2043, 2026-12-01, Example Office Supplies Pty Ltd (fictional): 12 chairs at AUD 145.00, 3 lamps at AUD 60.00, GST 10% AUD 192.00, total AUD 2,112.00. Ref PO-EX-8891.',
+  ledger:'PO-EX-8891 (fictional, Example Office Supplies): approved for 12 chairs at AUD 145.00 and 3 lamps at AUD 60.00, total AUD 2,112.00 incl. GST. GRN-EX-552: received 2026-11-28. No payment posted.'};
+
+async function runInvoice(){
+  const host=$('c-inv');host.innerHTML='';$('go-inv').disabled=true;
+  const c=card(host,'inv','Does the invoice match its order and delivery?',INV_BY);
+  const r=await tg('INVOICE_LEDGER_RECONCILE_GENERAL',INV_EXAMPLE);
+  fill(c,r,[
+    '<strong>Invented example paperwork, not a real vendor</strong>. Nothing you typed on this page is sent.',
+    `<details><summary>Exactly what was sent</summary><ul><li><strong>invoice</strong>: ${esc(INV_EXAMPLE.invoice)}</li><li><strong>ledger</strong>: ${esc(INV_EXAMPLE.ledger)}</li></ul></details>`]);
+  $('go-inv').disabled=false;
+}
+
 // Australian grid price shock (Chrysolite). AEMO's published prices and the sector figures worked out
 // from them are different kinds of fact, so the card keeps them in two labelled blocks.
 async function gridAsk(region){
@@ -924,7 +941,7 @@ async function runCve(ev){
 
 function show(tab){['org','fp','cve','vf'].forEach(t=>{$('t-'+t).setAttribute('aria-selected',t===tab);$('p-'+t).hidden=t!==tab})}
 ['org','fp','cve','vf'].forEach(t=>$('t-'+t).onclick=()=>show(t));
-$('f-org').onsubmit=runOrg;$('f-fp').onsubmit=runFp;$('f-cve').onsubmit=runCve;$('go-past').onclick=runPast;$('go-port').onclick=runPort;$('go-grid').onclick=runGrid;$('go-storm').onclick=runStorm;$('storm-place').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runStorm()}};$('go-wi').onclick=runWhatIf;$('go-cost').onclick=runCost;
+$('f-org').onsubmit=runOrg;$('f-fp').onsubmit=runFp;$('f-cve').onsubmit=runCve;$('go-past').onclick=runPast;$('go-port').onclick=runPort;$('go-grid').onclick=runGrid;$('go-storm').onclick=runStorm;$('storm-place').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runStorm()}};$('go-wi').onclick=runWhatIf;$('go-cost').onclick=runCost;$('go-inv').onclick=runInvoice;
 $('go-night-fp').onclick=runNightFp;$('go-night-pkg').onclick=runNightPkg;
 $('f-vf').onsubmit=runVf;
 document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{$('claim').value=b.dataset.vf;runVf()});

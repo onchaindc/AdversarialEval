@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=30f2d7485d">
+<link rel="stylesheet" href="/assets/site.css?v=925062f60a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -293,6 +293,13 @@
         <div class="cards" id="c-cost"></div>
       </article>
       <article class="tool">
+        <h3>Does the invoice match the order?</h3>
+        <p class="desc">A three-way match of one example invoice against its purchase order and delivery note. Invented paperwork only.</p>
+        <div class="ctl"><button type="button" class="run" id="go-inv">Check the match</button></div>
+        <p class="by">Miner 7044 sensei-invoice-match · Go Hard Sensei</p>
+        <div class="cards" id="c-inv"></div>
+      </article>
+      <article class="tool">
         <h3>A past incident: Yotpo, December 2026</h3>
         <p class="desc">Which shops were recorded using the supplier at the time. Not a check of your domain.</p>
         <div class="ctl"><button type="button" class="run" id="go-past">Show the incident</button></div>
@@ -349,6 +356,7 @@
       <tr><td data-label="Check">Storms, bushfires and the power network</td><td data-label="Miner"><code>chrysolite-storm-fire-grid</code></td><td data-label="How it is asked">STORM_ALERT_GENERAL, Miner 7066, called directly: its builder asked us to keep the direct link, which carries the power-line and fire detail. Approved and routable on Telegraph (3 of 5 graded, 24 Dec 2026)</td><td data-label="Sources">MET Norway, NOAA GFS, US National Weather Service; NSW Rural Fire Service incidents; Geoscience Australia network map</td></tr>
       <tr><td data-label="Check">What if an organisation is disrupted</td><td data-label="Miner"><code>countersign-supply-chain</code> /propagate</td><td data-label="How it is asked">Not a registered Miner: Anthony's API that combines Miners 6596, 6515 and ace's 7039, called directly</td><td data-label="Sources">Footing's public supplier links; Open-Meteo; GLEIF; Countersign's own scenario model</td></tr>
       <tr><td data-label="Check">What suppliers owe when a disruption lasts</td><td data-label="Miner"><code>sensei-disruption-cost</code></td><td data-label="How it is asked">CONTRACT_OBLIGATION_AUDIT_GENERAL, Miner 7040, asked by name through Telegraph (its /disruption-cost endpoint), active; validation inconclusive</td><td data-label="Sources">Only the contract terms sent, here three invented contracts; amounts are computed in code</td></tr>
+      <tr><td data-label="Check">Whether an invoice matches its order and delivery</td><td data-label="Miner"><code>sensei-invoice-match</code></td><td data-label="How it is asked">INVOICE_LEDGER_RECONCILE_GENERAL, Miner 7044, asked by name through Telegraph</td><td data-label="Sources">Only the invoice and ledger sent — one invented example; nothing of the visitor's</td></tr>
       <tr><td data-label="Check">Supplier links, a past incident</td><td data-label="Miner"><code>osuwon-footing</code></td><td data-label="How it is asked">Through Telegraph by name, at ace's request: Miner 7039 (DNS_RECORD_LOOKUP_GENERAL), its /footing endpoint, $0.01 a question. Called directly only if Telegraph cannot answer, and the card says so</td><td data-label="Sources">Public company documents, government contract notices; for the past incident Common Crawl, shop notices, ABC News</td></tr>
       <tr><td data-label="Check">Domain fingerprint</td><td data-label="Miner"><code>nightshift-telegraph.vercel.app · /api/miner/fingerprint</code></td><td data-label="How it is asked">Not a registered Miner: the NIGHTSHIFT node's composite fingerprint read (its dns, tls and ipgeo miners in one call), called directly</td><td data-label="Sources">Public DNS via system resolvers and Cloudflare 1.1.1.1 DoH; live TLS handshake on 443; ipwho.is → geojs.io → ip-api.com for the answering IP</td></tr>
       <tr><td data-label="Check">npm exposure</td><td data-label="Miner"><code>nightshift-telegraph.vercel.app · /api/miner/cve</code></td><td data-label="How it is asked">The scan is called directly (package@version). The top 3 CVEs it finds are then looked up through Telegraph on Miner 6227 (<code>nightshift-cve</code>, CVE_LOOKUP_CVSS), at its builder's request, $0.01 each</td><td data-label="Sources">OSV.dev, deps.dev dependency graph, FIRST EPSS, CISA KEV</td></tr>
@@ -400,7 +408,7 @@
   </div>
   <p class="copyright">&copy; 2026 AdversarialEval</p>
 </footer>
-<script src="/assets/nav.js?v=30f2d7485d" defer></script>
-<script src="/assets/cascade.js?v=30f2d7485d" defer></script>
+<script src="/assets/nav.js?v=925062f60a" defer></script>
+<script src="/assets/cascade.js?v=925062f60a" defer></script>
 </body>
 </html>
